@@ -1,122 +1,255 @@
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
-<link rel="SHORTCUT ICON" href="holidays/sun.ico"/>
-<title>Winter Solstice</title>
-<META name="description" content="Yuletide Science - Winter Solstice Countdown">
-<base target="_self">
-
-<style fprolloverstyle>A:hover {color: #FF0000; font-family: Arial}
-</style>
-<style type="text/css">
-.auto-style1 {
-	vertical-align: top;
-	color: #00FF00;
-}
-.auto-style4 {
-	text-align: left;
-}
-.auto-style8 {
-	text-align: center;
-}
-.auto-style10 {
-	font-family: Arial;
-	font-size: medium;
-}
-.auto-style11 {
-	font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-	font-size: x-large;
-}
-.auto-style13 {
-	font-family: "Lucida Sans";
-}
-.auto-style14 {
-	font-family: "Lucida Sans";
-	font-weight: bold;
-}
-.auto-style15 {
-	font-size: large;
-}
-.auto-style16 {
-	font-size: x-large;
-}
-.auto-style18 {
-	font-size: xx-large;
-}
-.auto-style20 {
-	text-align: center;
-	font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-	font-size: x-large;
-	color: #00FF00;
-}
-.auto-style21 {
-	border-width: 0px;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Explore the winter solstice, ancient seasonal monuments, calendar history, and the turning points of Earth's seasons.">
+  <title>Winter Solstice — Sun, Seasons & Stillness</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --panel: #111820;
+      --panel-soft: #0d131a;
+      --text: #e8e5dc;
+      --muted: #a8b0b6;
+      --gold: #d8b878;
+      --gold-soft: #9f895f;
+      --line: rgba(216,184,120,.22);
+      --max: 980px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% -18%, #1a2834 0, var(--bg) 54%);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.68;
+    }
+    a { color: #e6c98e; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #fff0c9; }
+    .page { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; padding: 46px 0 56px; }
+    header { text-align: center; margin-bottom: 28px; }
+    .eyebrow {
+      margin: 0 0 8px; color: var(--gold); font: 600 .72rem/1.4 Arial, sans-serif;
+      letter-spacing: .28em; text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.35rem, 6vw, 4.3rem); font-weight: 400; letter-spacing: .035em; line-height: 1.08; }
+    .subtitle { color: var(--muted); margin: 12px 0 0; font-size: 1.02rem; }
+    .title-image { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; border-radius: 12px; margin: 0 auto 22px; border: 1px solid rgba(255,255,255,.1); }
+    .countdown-panel {
+      background: linear-gradient(135deg, rgba(28,39,49,.96), rgba(13,19,26,.96));
+      border: 1px solid var(--line); border-radius: 14px; padding: 21px 24px 18px;
+      text-align: center; box-shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    .countdown-label { color: var(--gold); font: 600 .72rem/1.4 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .countdown { display: flex; justify-content: center; gap: clamp(12px, 4vw, 38px); margin: 12px 0 8px; }
+    .unit { min-width: 54px; }
+    .number { display: block; font: 400 clamp(1.8rem, 5vw, 2.65rem)/1.1 Arial, sans-serif; font-variant-numeric: tabular-nums; color: #f1e6ce; }
+    .unit-label { display: block; margin-top: 5px; color: var(--muted); font: .65rem Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .target-date { margin: 8px 0 0; color: var(--muted); font-size: .93rem; }
+    .season-wrap { margin: 24px 0 38px; }
+    .section-kicker { margin: 0 0 12px; text-align: center; color: var(--gold-soft); font: 600 .68rem Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .season-card { background: rgba(17,24,32,.78); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 13px 12px 12px; text-align: center; }
+    .season-name { color: var(--gold); font: 600 .69rem Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .season-date { margin-top: 5px; font-size: .95rem; line-height: 1.35; }
+    .season-time { margin-top: 4px; color: var(--muted); font: .78rem Arial, sans-serif; }
+    main { max-width: 790px; margin: 0 auto; }
+    .content-section { margin: 0 0 29px; }
+    h2 { margin: 0 0 9px; color: var(--gold); font-size: 1.22rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+    p { margin: 0 0 12px; }
+    ul { margin: 8px 0 12px; padding-left: 1.35rem; }
+    li { padding: 2px 0; }
+    .year-note { padding: 18px 20px; border-left: 2px solid var(--gold-soft); background: rgba(17,24,32,.55); }
+    .year-note p:last-child { margin-bottom: 0; }
+    .resources { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; }
+    .resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; margin: 0 0 23px; }
+    .fireplace {
+      display: block; width: 100%; max-width: 1200px; height: auto; object-fit: contain; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.1); background: linear-gradient(135deg,#30251c,#10151b);
+      margin: 0 auto 32px;
+    }
+    .photo-caption { margin: 7px 0 24px; color: var(--muted); font: .72rem Arial, sans-serif; }
+    .sponsor { color: var(--muted); font: .68rem Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .artist-name { display: block; margin: 5px 0 14px; color: var(--gold); font-size: 1.55rem; letter-spacing: .08em; text-decoration: none; }
+    .ep-art { display: block; width: 372px; max-width: 100%; height: auto; object-fit: contain; margin: 0 auto; border-radius: 5px; box-shadow: 0 12px 35px rgba(0,0,0,.4); }
+    footer { margin-top: 30px; text-align: center; color: #77818a; font: .7rem Arial, sans-serif; }
+    .small-note { color: #7e8992; font: .7rem/1.5 Arial, sans-serif; margin-top: 14px; }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 30px, 560px); padding-top: 30px; }
+      .season-grid { grid-template-columns: repeat(2, 1fr); }
+      .countdown-panel { padding: 18px 12px 16px; }
+      .season-card { padding: 12px 8px; }
+      main { font-size: 1rem; }
+    }
+    @media (max-width: 390px) {
+      .countdown { gap: 9px; }
+      .unit { min-width: 47px; }
+      .number { font-size: 1.75rem; }
+      .unit-label { font-size: .58rem; }
+      .season-date { font-size: .88rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
+<body>
+  <div class="page">
+    <img class="title-image" src="wintersolstice/Snowy Stone Circle at Sunrise Text.png" alt="A fictional circle of snow-covered standing stones at sunrise">
 
-<body style="BACKGROUND-ATTACHMENT: fixed" link="#FFCC66" vlink="#FFCC66" alink="#FF0000" text="#FFFFFF" bgcolor="#000000">
-<table align="center" style="width: 620">
-	<tr>
-		<td class="auto-style4"><font face="Arial" size="4">
-<img border="0" src="holidays/CallanishStonesSolsticeTitle620.jpg" width="620" height="388" class="auto-style1"><br>
-		<br></font><span class="auto-style11"><strong>SUN &quot;STILLNESS&quot;</strong><br>Earth's axial tilt creates our 
-		seasons as the Northern and Southern Hemispheres alternate receiving 
-		more direct sunlight and experiencing longer or shorter days. The 
-		seasonal change slows near the time of the Solstice. To an observer, 
-		this slowing can be perceived as &quot;stillness&quot; when the sunrise 
-		position changes by less than about one arcminute from one day to the 
-		next.<br><br><strong>ANCIENT EVIDENCE</strong><br>Evidence showing 
-		humans had knowledge of the December Solstice comes from:<br>- The
-		<a href="https://en.wikipedia.org/wiki/Goseck_Circle" target="_blank">
-		Goseck Circle</a> (Germany, 4900 BCE)<br>-
-		<a href="https://en.wikipedia.org/wiki/Newgrange" target="_blank">
-		Newgrange</a> (Ireland, 3200 BCE)<br>-
-		<a href="https://en.wikipedia.org/wiki/Stonehenge" target="_blank">
-		Stonehenge</a> (England, 3000-2500 BCE)<br>There are also theories about 
-		older sites in Turkey and NW France, and Ice Age cave markings that are 
-		older still.<br><br><strong>CALENDAR HISTORY</strong><br>For many years, Winter Solstice and Christmas 
-		were culturally in sync on December 25th, but the Julian calendar had 
-		inaccuracies. By the time Christmas traditions developed, the Solstice 
-		had drifted a couple days earlier from a scientific perspective. Right 
-		before the Gregorian calendar started being used, it had drifted back to 
-		December 11th. The Gregorian calendar gave the Solstice a more permanent 
-		home on the 21st, while the 25th continued to be used because of 
-		cultural tradition with Christmas, a date also tied to the Roman 
-		solstice festival of Sol Invictus.<br><br><strong>THIS YEAR</strong><br>Winter 
-		Solstice is Monday, December 21st at 12:50 PM PST, and this is the 
-		Yuletide moment when the journey to warmer brighter days begins. May the 
-		sources of warmth and light in your life be more apparent in these 
-		colder darker days, and may you have a joyous Winter Solstice!<br><br>
-		<a href="https://open.spotify.com/playlist/79JYNIBt15S7iabEi3IpmB?si=tFi9OvVQT1CkaqnlIw68HA" target="_blank">
-		Songs for Winter Solstice</a> <br><br>
-<a href="http://www.timeanddate.com/calendar/december-solstice-customs.html" target="_new">Winter Solstice Traditions and Customs</a></span><br class="auto-style10"></td>
-	</tr>
-</table>
-<p align="center">
+    <section class="countdown-panel" aria-label="Countdown to the next winter solstice">
+      <div class="countdown-label">Next Winter Solstice</div>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="unit"><span class="number" id="days">—</span><span class="unit-label">Days</span></div>
+        <div class="unit"><span class="number" id="hours">—</span><span class="unit-label">Hours</span></div>
+        <div class="unit"><span class="number" id="minutes">—</span><span class="unit-label">Minutes</span></div>
+        <div class="unit"><span class="number" id="seconds">—</span><span class="unit-label">Seconds</span></div>
+      </div>
+      <p class="target-date" id="winter-target">Calculating the next solstice…</p>
+    </section>
 
-<script>(function(d, s, id) { var js, pjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = "//www.tickcounter.com/static/js/loader.js"; pjs.parentNode.insertBefore(js, pjs); }(document, "script", "tickcounter-sdk"));</script><a data-type="countdown" data-id="8991887" class="tickcounter" style="display:block; left:0; width:60%; height:0; position:relative; padding-bottom:15%; margin:0 auto;" title="WINTER SOLSTICE COUNTDOWN" href="//www.tickcounter.com/">WINTER SOLSTICE COUNTDOWN</a>
+    <section class="season-wrap" aria-label="Seasonal turning points">
+      <p class="section-kicker" id="season-year">The four seasonal turning points</p>
+      <div class="season-grid" id="season-grid">
+        <div class="season-card">Loading seasonal dates…</div>
+      </div>
+    </section>
 
-<p align="center">
-<img alt="" height="349" src="holidays/YuleFire_620.jpg" width="620"></p>
-<table align="center" style="width: 693px" cellpadding="4" cellspacing="4">
-	<tr>
-		<td class="auto-style8" valign="top">
-		<font face="Arial" size="4" class="auto-style18">
-		<span class="auto-style14">20</span><span class="auto-style13">26</span></font><font face="Arial" size="2" class="auto-style15"><br class="auto-style13">
-		<span class="auto-style13"><span class="auto-style16">Vernal Equinox Mar 20 7:46 AM PDT<br>
-Summer Solstice Jun 21 1:24 AM PDT<br>
-Autumnal Equinox Sep 22 5:05 PM PDT<br>
-		Winter Solstice Dec 21 12:50 PM PST</span></span></font><br>
-		</td>
-	</tr>
-</table>
-<p class="auto-style20">
-Sponsored by Decajoule</p>
-<p class="auto-style20">
-<a href="https://decajoule.com/about-eps" target="_blank">
-<img alt="" class="auto-style21" height="180" src="holidays/EPs-01.png" width="384"></a></p>
+    <main>
+      <section class="content-section">
+        <h2>Sun “Stillness”</h2>
+        <p>Earth's axial tilt creates our seasons as the Northern and Southern Hemispheres alternate receiving more direct sunlight and experiencing longer or shorter days. The seasonal change slows near the time of the Solstice. To an observer, this slowing can be perceived as “stillness” when the sunrise position changes by less than about one arcminute from one day to the next.</p>
+      </section>
+
+      <section class="content-section">
+        <h2>Ancient Evidence</h2>
+        <p>Evidence of ancient human awareness of the Solstice can be found at:</p>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Goseck_circle" target="_blank" rel="noopener">The Goseck Circle</a> (Germany, 4900 BCE)</li>
+          <li><a href="https://en.wikipedia.org/wiki/Newgrange" target="_blank" rel="noopener">Newgrange</a> (Ireland, 3200 BCE)</li>
+          <li><a href="https://en.wikipedia.org/wiki/Stonehenge" target="_blank" rel="noopener">Stonehenge</a> (England, 3000–2500 BCE)</li>
+        </ul>
+        <p>There are also theories about older sites in Turkey and NW France, and Ice Age cave markings that are older still.</p>
+      </section>
+
+      <section class="content-section">
+        <h2>Calendar History</h2>
+        <p>For many years, Winter Solstice and Christmas were culturally in sync on December 25th, but the Julian calendar had inaccuracies. By the time Christmas traditions developed, the Solstice had drifted a couple days earlier from a scientific perspective. Right before the Gregorian calendar started being used, it had drifted back to December 11th. The Gregorian calendar gave the Solstice a more permanent home on the 21st, while the 25th continued to be used because of cultural tradition with Christmas, a date also tied to the Roman solstice festival of Sol Invictus.</p>
+      </section>
+
+      <section class="content-section year-note">
+        <h2 id="this-year-heading">This Year</h2>
+        <p id="this-year-copy">The winter solstice marks the turning point when the journey to warmer, brighter days begins. May the sources of warmth and light in your life be more apparent in these colder, darker days, and may you have a joyous Winter Solstice!</p>
+      </section>
+    </main>
+
+    <section class="resources">
+      <div class="resource-links">
+        <a href="https://open.spotify.com/playlist/79JYNIBt15S7iabEi3IpmB?si=tFi9OvVQT1CkaqnlIw68HA" target="_blank" rel="noopener">Songs for Winter Solstice</a>
+        <a href="https://www.timeanddate.com/calendar/december-solstice-customs.html" target="_blank" rel="noopener">Winter Solstice Traditions and Customs</a>
+      </div>
+      <img class="fireplace" src="wintersolstice/Yule Fire 1200x450.jpg" alt="A warm fire glowing in a fireplace" onerror="this.style.display='none'">
+      <div class="sponsor">Sponsored by</div>
+      <a class="artist-name" href="https://decajoule.com/" target="_blank" rel="noopener">Decajoule</a>
+      <a href="https://decajoule.com/about-eps" target="_blank" rel="noopener" aria-label="Explore Decajoule EPs">
+        <img class="ep-art" src="wintersolstice/EPs-02.png" alt="Decajoule EP artwork" width="372" height="180" onerror="this.style.display='none'">
+      </a>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+  <script>
+    (() => {
+      const zone = 'America/Los_Angeles';
+      const now = new Date();
+      const year = now.getFullYear();
+      const fmtDate = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+      });
+      const fmtShortDate = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, month: 'short', day: 'numeric'
+      });
+      const fmtTime = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+      });
+      const fmtLong = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+        hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+      });
+
+      if (!window.Astronomy || typeof Astronomy.Seasons !== 'function') {
+        document.getElementById('winter-target').textContent = 'Seasonal calculations could not load. Please check your connection.';
+        document.getElementById('season-grid').innerHTML = '';
+        return;
+      }
+
+      function getSeasons(y) {
+        const s = Astronomy.Seasons(y);
+        return [
+          { name: 'March Equinox', date: s.mar_equinox.date },
+          { name: 'June Solstice', date: s.jun_solstice.date },
+          { name: 'September Equinox', date: s.sep_equinox.date },
+          { name: 'December Solstice', date: s.dec_solstice.date }
+        ];
+      }
+
+      // Keep this year's seasonal dates visible through the entire local
+      // Pacific calendar day of the winter solstice. Switch to next year's
+      // dates on the following Pacific calendar day.
+      const thisYearEvents = getSeasons(year);
+      const thisWinter = thisYearEvents[3].date;
+      const winterLocalParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(thisWinter);
+      const winterLocalDate = winterLocalParts.find(p => p.type === 'year').value + '-' +
+        winterLocalParts.find(p => p.type === 'month').value + '-' +
+        winterLocalParts.find(p => p.type === 'day').value;
+      const todayParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now);
+      const todayLocalDate = todayParts.find(p => p.type === 'year').value + '-' +
+        todayParts.find(p => p.type === 'month').value + '-' +
+        todayParts.find(p => p.type === 'day').value;
+
+      const showNextYear = todayLocalDate > winterLocalDate;
+      const displayYear = showNextYear ? year + 1 : year;
+      const events = getSeasons(displayYear);
+      const target = events[3].date;
+
+      document.querySelector('.countdown-label').textContent = showNextYear
+        ? 'Countdown to the Next Winter Solstice' : 'Winter Solstice';
+      document.getElementById('winter-target').textContent = fmtLong.format(target);
+      document.getElementById('season-year').textContent = `Seasonal turning points · ${displayYear}`;
+      document.getElementById('season-grid').innerHTML = events.map(event => `
+        <article class="season-card">
+          <div class="season-name">${event.name}</div>
+          <div class="season-date">${fmtDate.format(event.date)}</div>
+          <div class="season-time">${fmtTime.format(event.date)}</div>
+        </article>
+      `).join('');
+
+      document.getElementById('this-year-heading').textContent = `${displayYear} Winter Solstice`;
+      document.getElementById('this-year-copy').textContent =
+        `The Winter Solstice arrives ${fmtLong.format(target)}. This is the Yuletide moment when the journey to warmer, brighter days begins. May the sources of warmth and light in your life be more apparent in these colder, darker days, and may you have a joyous Winter Solstice!`;
+
+      function updateCountdown() {
+        const remaining = Math.max(0, target.getTime() - Date.now());
+        const totalSeconds = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
 </body>
-
 </html>
