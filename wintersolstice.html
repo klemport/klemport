@@ -164,13 +164,11 @@
   <script>
     (() => {
       const zone = 'America/Los_Angeles';
-      const now = new Date();
-      const year = now.getFullYear();
+      const pacificDateFormatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
+      });
       const fmtDate = new Intl.DateTimeFormat('en-US', {
         timeZone: zone, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
-      });
-      const fmtShortDate = new Intl.DateTimeFormat('en-US', {
-        timeZone: zone, month: 'short', day: 'numeric'
       });
       const fmtTime = new Intl.DateTimeFormat('en-US', {
         timeZone: zone, hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
@@ -181,61 +179,75 @@
       });
 
       if (!window.Astronomy || typeof Astronomy.Seasons !== 'function') {
-        document.getElementById('winter-target').textContent = 'Seasonal calculations could not load. Please check your connection.';
+        document.getElementById('winter-target').textContent =
+          'Seasonal calculations could not load. Please check your connection.';
         document.getElementById('season-grid').innerHTML = '';
         return;
       }
 
-      function getSeasons(y) {
-        const s = Astronomy.Seasons(y);
+      function partsInPacific(date) {
+        const parts = pacificDateFormatter.formatToParts(date);
+        const get = type => parts.find(part => part.type === type).value;
+        return {
+          year: Number(get('year')),
+          date: `${get('year')}-${get('month')}-${get('day')}`
+        };
+      }
+
+      function getSeasons(year) {
+        const seasons = Astronomy.Seasons(year);
         return [
-          { name: 'March Equinox', date: s.mar_equinox.date },
-          { name: 'June Solstice', date: s.jun_solstice.date },
-          { name: 'September Equinox', date: s.sep_equinox.date },
-          { name: 'December Solstice', date: s.dec_solstice.date }
+          { name: 'March Equinox', date: seasons.mar_equinox.date },
+          { name: 'June Solstice', date: seasons.jun_solstice.date },
+          { name: 'September Equinox', date: seasons.sep_equinox.date },
+          { name: 'December Solstice', date: seasons.dec_solstice.date }
         ];
       }
 
-      // Keep this year's seasonal dates visible through the entire local
-      // Pacific calendar day of the winter solstice. Switch to next year's
-      // dates on the following Pacific calendar day.
-      const thisYearEvents = getSeasons(year);
-      const thisWinter = thisYearEvents[3].date;
-      const winterLocalParts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
-      }).formatToParts(thisWinter);
-      const winterLocalDate = winterLocalParts.find(p => p.type === 'year').value + '-' +
-        winterLocalParts.find(p => p.type === 'month').value + '-' +
-        winterLocalParts.find(p => p.type === 'day').value;
-      const todayParts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
-      }).formatToParts(now);
-      const todayLocalDate = todayParts.find(p => p.type === 'year').value + '-' +
-        todayParts.find(p => p.type === 'month').value + '-' +
-        todayParts.find(p => p.type === 'day').value;
+      let target = null;
+      let displayedYear = null;
 
-      const showNextYear = todayLocalDate > winterLocalDate;
-      const displayYear = showNextYear ? year + 1 : year;
-      const events = getSeasons(displayYear);
-      const target = events[3].date;
+      function renderForPacificDate() {
+        const now = new Date();
+        const today = partsInPacific(now);
+        const currentYearEvents = getSeasons(today.year);
+        const currentWinter = currentYearEvents[3].date;
+        const winterPacificDate = partsInPacific(currentWinter).date;
 
-      document.querySelector('.countdown-label').textContent = showNextYear
-        ? 'Countdown to the Next Winter Solstice' : 'Winter Solstice';
-      document.getElementById('winter-target').textContent = fmtLong.format(target);
-      document.getElementById('season-year').textContent = `Seasonal turning points · ${displayYear}`;
-      document.getElementById('season-grid').innerHTML = events.map(event => `
-        <article class="season-card">
-          <div class="season-name">${event.name}</div>
-          <div class="season-date">${fmtDate.format(event.date)}</div>
-          <div class="season-time">${fmtTime.format(event.date)}</div>
-        </article>
-      `).join('');
+        // Keep the current year's dates through the entire Pacific calendar
+        // day of the solstice; change to next year's dates the following day.
+        const showNextYear = today.date > winterPacificDate;
+        const yearToDisplay = showNextYear ? today.year + 1 : today.year;
 
-      document.getElementById('this-year-heading').textContent = `${displayYear} Winter Solstice`;
-      document.getElementById('this-year-copy').textContent =
-        `The Winter Solstice arrives ${fmtLong.format(target)}. This is the Yuletide moment when the journey to warmer, brighter days begins. May the sources of warmth and light in your life be more apparent in these colder, darker days, and may you have a joyous Winter Solstice!`;
+        if (yearToDisplay !== displayedYear) {
+          displayedYear = yearToDisplay;
+          const events = getSeasons(displayedYear);
+          target = events[3].date;
+
+          document.querySelector('.countdown-label').textContent =
+            showNextYear ? 'Countdown to the Next Winter Solstice' : 'Winter Solstice';
+          document.getElementById('winter-target').textContent = fmtLong.format(target);
+          document.getElementById('season-year').textContent =
+            `Seasonal turning points · ${displayedYear}`;
+          document.getElementById('season-grid').innerHTML = events.map(event => `
+            <article class="season-card">
+              <div class="season-name">${event.name}</div>
+              <div class="season-date">${fmtDate.format(event.date)}</div>
+              <div class="season-time">${fmtTime.format(event.date)}</div>
+            </article>
+          `).join('');
+
+          document.getElementById('this-year-heading').textContent =
+            `${displayedYear} Winter Solstice`;
+          document.getElementById('this-year-copy').textContent =
+            `The Winter Solstice arrives ${fmtLong.format(target)}. This is the Yuletide moment when the journey to warmer, brighter days begins. May the sources of warmth and light in your life be more apparent in these colder, darker days, and may you have a joyous Winter Solstice!`;
+        }
+
+        updateCountdown();
+      }
 
       function updateCountdown() {
+        if (!target) return;
         const remaining = Math.max(0, target.getTime() - Date.now());
         const totalSeconds = Math.floor(remaining / 1000);
         const days = Math.floor(totalSeconds / 86400);
@@ -247,8 +259,11 @@
         document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
         document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
       }
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
+
+      renderForPacificDate();
+      // Recheck the Pacific date periodically so an already-open page rolls
+      // over after midnight without requiring a manual refresh.
+      setInterval(renderForPacificDate, 1000);
     })();
   </script>
 </body>
